@@ -1,32 +1,41 @@
 # HS2 XeSS
 
-Plugin BepInEx 5 (Mono) untuk Honey Select 2 Libido DX: render 3D di resolusi lebih rendah, lalu di-upscale dengan Intel XeSS (DirectX 11).
+A BepInEx 5 (Mono) plugin for Honey Select 2 Libido DX that renders 3D graphics at a lower resolution and then upscales them using Intel XeSS (DirectX 11).
 
-> **Status: alpha, belum dites di game.**
+> **Status: Alpha, not yet tested in-game.**
 
-## Kebutuhan
-- GPU Intel Arc dengan driver terbaru (XeSS DX11 tidak jalan di GPU lain)
-- Honey Select 2 Libido DX, BepInEx 5.4.x, ConfigurationManager
+## Requirements
+- Intel Arc GPU with the latest drivers (XeSS DX11 does not work on other GPUs).
+- Honey Select 2 Libido DX, BepInEx 5.4.x, and ConfigurationManager.
 
-## Fitur
-- Mode: Off, UltraQuality (1.3x), Quality (1.5x), Balanced (1.7x), Performance (2.0x)
-- Opsi debug: FlipJitter, FlipMotion
+## Features
+- Modes: Off, UltraQuality (1.3x), Quality (1.5x), Balanced (1.7x), and Performance (2.0x).
+- Debug options: FlipJitter and FlipMotion.
 
-## Pasang
-Salin ke `BepInEx/plugins/HS2XeSS/`: `HS2XeSS.dll`, `AiShoujoXeSSBridge.dll`, `libxess_dx11.dll`.
-Jangan pasang bersamaan dengan plugin FSR. Matikan anti-aliasing (Better AA / TAA), lalu atur lewat F1.
+## Installation
+Copy the following files into `BepInEx/plugins/HS2XeSS/`:
+- `HS2XeSS.dll`
+- `AiShoujoXeSSBridge.dll`
+- `libxess_dx11.dll`
 
-## Build
-- `src/bridge.cpp`: MinGW-w64, dengan `xess.h` dan `xess_d3d11.h` dari https://github.com/intel/xess (folder `inc/xess`) di folder kerja:
+Do not install this alongside an FSR plugin. Disable anti-aliasing (Better AA / TAA), then configure the plugin through the F1 menu.
+
+## Building
+
+- `src/bridge.cpp`: Build using MinGW-w64, with `xess.h` and `xess_d3d11.h` from https://github.com/intel/xess (located in the `inc/xess` directory) placed in the working directory:
+
   `x86_64-w64-mingw32-g++ -shared -O2 -static -I. -o AiShoujoXeSSBridge.dll src/bridge.cpp`
-- `src/Plugin.cs`: class library .NET Framework 4.6 dengan referensi `BepInEx.dll` dan `UnityEngine*.dll` dari folder game.
 
-## Masalah umum
-| Gejala | Coba |
+- `src/Plugin.cs`: Build as a .NET Framework 4.6 class library, referencing `BepInEx.dll` and `UnityEngine*.dll` from the game directory.
+
+## Common Issues
+
+| Symptom | Solution |
 |---|---|
-| Gambar diam bergetar/buram | FlipJitter |
-| Bayangan pada objek bergerak | FlipMotion |
-| `Status XeSS:` negatif di LogOutput.log | XeSS gagal: cek GPU dan driver |
+| Static objects appear to flicker or look blurry | Try enabling FlipJitter |
+| Ghosting or shadows around moving objects | Try enabling FlipMotion |
+| Negative `Status XeSS:` value in LogOutput.log | XeSS initialization failed. Check your GPU and drivers. |
 
-## Lisensi
-`libxess_dx11.dll` milik Intel, tunduk pada lisensi XeSS SDK (`XeSS-LICENSE.txt`).
+## License
+
+`libxess_dx11.dll` is owned by Intel and is subject to the XeSS SDK license (`XeSS-LICENSE.txt`).
